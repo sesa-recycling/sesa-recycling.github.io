@@ -1,289 +1,736 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sesa</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Sesa pays Ghanaian households to sort their plastics, collected at the door by local waste pickers and paid straight to mobile money.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
-<style>
-/* Layout: one narrow column of plain sections; a sample pickup receipt anchors the hero, and the per-kilo split is the one bold block. */
-:root {
-  --bg: #f3f7f5;
-  --surface: #ffffff;
-  --ink: #0f2a24;
-  --muted: #4b625c;
-  --line: #d3e0db;
-  --bottle: #0b6e5a;       /* PET-bottle green */
-  --bottle-ink: #ffffff;
-  --sika: #e8a317;         /* cedi gold */
-  --sika-soft: #fbefd2;
-  --band: #0d3b31;
-  --band-ink: #e7f2ee;
-  --band-muted: #a9c7bd;
-  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
-  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0c1714; --surface: #13221e; --ink: #e5efeb; --muted: #9db3ac; --line: #26392f;
-    --bottle: #3fbf9c; --bottle-ink: #06231c; --sika: #f2b93b; --sika-soft: #2e2511;
-    --band: #102c25; --band-ink: #e5efeb; --band-muted: #93b5aa; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0c1714; --surface: #13221e; --ink: #e5efeb; --muted: #9db3ac; --line: #26392f;
-  --bottle: #3fbf9c; --bottle-ink: #06231c; --sika: #f2b93b; --sika-soft: #2e2511;
-  --band: #102c25; --band-ink: #e5efeb; --band-muted: #93b5aa; color-scheme: dark;
-}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sesa</title>
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <meta
+      name="description"
+      content="Sesa pays Ghanaian households to sort their plastics, collected at the door by local waste pickers and paid straight to mobile money."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+    />
+    <style>
+      /* Layout: one narrow column of plain sections; a sample pickup receipt anchors the hero, and the per-kilo split is the one bold block. */
+      :root {
+        --bg: #f3f7f5;
+        --surface: #ffffff;
+        --ink: #0f2a24;
+        --muted: #4b625c;
+        --line: #d3e0db;
+        --bottle: #0b6e5a; /* PET-bottle green */
+        --bottle-ink: #ffffff;
+        --sika: #e8a317; /* cedi gold */
+        --sika-soft: #fbefd2;
+        --band: #0d3b31;
+        --band-ink: #e7f2ee;
+        --band-muted: #a9c7bd;
+        --font-display: 'Bricolage Grotesque', 'Avenir Next', 'Segoe UI', sans-serif;
+        --font-body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          --bg: #0c1714;
+          --surface: #13221e;
+          --ink: #e5efeb;
+          --muted: #9db3ac;
+          --line: #26392f;
+          --bottle: #3fbf9c;
+          --bottle-ink: #06231c;
+          --sika: #f2b93b;
+          --sika-soft: #2e2511;
+          --band: #102c25;
+          --band-ink: #e5efeb;
+          --band-muted: #93b5aa;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme='dark'] {
+        --bg: #0c1714;
+        --surface: #13221e;
+        --ink: #e5efeb;
+        --muted: #9db3ac;
+        --line: #26392f;
+        --bottle: #3fbf9c;
+        --bottle-ink: #06231c;
+        --sika: #f2b93b;
+        --sika-soft: #2e2511;
+        --band: #102c25;
+        --band-ink: #e5efeb;
+        --band-muted: #93b5aa;
+        color-scheme: dark;
+      }
 
-* { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; }
-.wrap { max-width: 68rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0; text-wrap: balance; }
-h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 700; letter-spacing: -0.01em; }
-h3 { font-size: 1.25rem; font-weight: 700; }
-p { margin: 0; }
-a { color: var(--bottle); }
-a:focus-visible { outline: 3px solid var(--sika); outline-offset: 2px; }
-.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bottle); }
-.lede { color: var(--muted); max-width: 40rem; }
-section { padding-block: 4.5rem; }
-section + section { border-top: 1px solid var(--line); }
-.section-head { display: grid; gap: 0.75rem; margin-bottom: 2.5rem; }
-.todo { background: var(--sika-soft); color: var(--ink); border: 1px dashed var(--sika); border-radius: 4px; padding: 0 0.3em; font-family: var(--font-mono); font-size: 0.9em; }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 1.0625rem;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: 68rem;
+        margin: 0 auto;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        line-height: 1.1;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+      }
+      p {
+        margin: 0;
+      }
+      a {
+        color: var(--bottle);
+      }
+      a:focus-visible {
+        outline: 3px solid var(--sika);
+        outline-offset: 2px;
+      }
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--bottle);
+      }
+      .lede {
+        color: var(--muted);
+        max-width: 40rem;
+      }
+      section {
+        padding-block: 4.5rem;
+      }
+      section + section {
+        border-top: 1px solid var(--line);
+      }
+      .section-head {
+        display: grid;
+        gap: 0.75rem;
+        margin-bottom: 2.5rem;
+      }
+      .todo {
+        background: var(--sika-soft);
+        color: var(--ink);
+        border: 1px dashed var(--sika);
+        border-radius: 4px;
+        padding: 0 0.3em;
+        font-family: var(--font-mono);
+        font-size: 0.9em;
+      }
 
-/* Header */
-.top { padding-block: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.logo { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
-.logo span { color: var(--sika); }
-.top nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 0.95rem; }
-.top nav a { color: var(--muted); text-decoration: none; }
-.top nav a:hover { color: var(--ink); }
+      /* Header */
+      .top {
+        padding-block: 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .logo {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.5rem;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .logo span {
+        color: var(--sika);
+      }
+      .top nav {
+        display: flex;
+        gap: 1.25rem;
+        flex-wrap: wrap;
+        font-size: 0.95rem;
+      }
+      .top nav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .top nav a:hover {
+        color: var(--ink);
+      }
 
-/* Hero */
-.hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; padding-block: 3rem 4.5rem; }
-.hero > * { min-width: 0; }
-.hero h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); font-weight: 800; letter-spacing: -0.025em; }
-.hero h1 em { font-style: normal; color: var(--bottle); }
-.hero .lede { font-size: 1.2rem; margin-top: 1.25rem; }
-.twi { margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.9rem; color: var(--muted); }
-.twi b { color: var(--ink); font-weight: 600; }
-.cta { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2rem; }
-.btn { display: inline-block; padding: 0.8rem 1.3rem; border-radius: 999px; font-weight: 600; text-decoration: none; }
-.btn-primary { background: var(--bottle); color: var(--bottle-ink); }
-.btn-ghost { border: 1.5px solid var(--line); color: var(--ink); }
+      /* Hero */
+      .hero {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 3rem;
+        align-items: center;
+        padding-block: 3rem 4.5rem;
+      }
+      .hero > * {
+        min-width: 0;
+      }
+      .hero h1 {
+        font-size: clamp(2.5rem, 6vw, 4.25rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--bottle);
+      }
+      .hero .lede {
+        font-size: 1.2rem;
+        margin-top: 1.25rem;
+      }
+      .twi {
+        margin-top: 1.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .twi b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .cta {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 2rem;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.8rem 1.3rem;
+        border-radius: 999px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .btn-primary {
+        background: var(--bottle);
+        color: var(--bottle-ink);
+      }
+      .btn-ghost {
+        border: 1.5px solid var(--line);
+        color: var(--ink);
+      }
 
-.receipt { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; font-family: var(--font-mono); font-size: 0.88rem; box-shadow: 0 18px 40px -24px rgba(11, 60, 48, 0.45); max-width: 24rem; justify-self: end; width: 100%; position: relative; }
-.receipt::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; background: radial-gradient(circle at 6px 0, transparent 5px, var(--surface) 5.5px) 0 0 / 12px 8px repeat-x; }
-.receipt .tag { display: inline-block; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 0.1rem 0.4rem; margin-bottom: 1rem; }
-.receipt h3 { font-family: var(--font-mono); font-size: 1rem; margin-bottom: 1rem; }
-.receipt dl { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem; margin: 0; }
-.receipt dt { color: var(--muted); }
-.receipt dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
-.receipt hr { border: 0; border-top: 1px dashed var(--line); margin: 1rem 0; }
-.paid { display: flex; align-items: center; gap: 0.5rem; color: var(--bottle); font-weight: 600; }
-.paid::before { content: ""; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--bottle); }
+      .receipt {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 1.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.88rem;
+        box-shadow: 0 18px 40px -24px rgba(11, 60, 48, 0.45);
+        max-width: 24rem;
+        justify-self: end;
+        width: 100%;
+        position: relative;
+      }
+      .receipt::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -8px;
+        height: 8px;
+        background: radial-gradient(circle at 6px 0, transparent 5px, var(--surface) 5.5px) 0 0 /
+          12px 8px repeat-x;
+      }
+      .receipt .tag {
+        display: inline-block;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        padding: 0.1rem 0.4rem;
+        margin-bottom: 1rem;
+      }
+      .receipt h3 {
+        font-family: var(--font-mono);
+        font-size: 1rem;
+        margin-bottom: 1rem;
+      }
+      .receipt dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.4rem 1rem;
+        margin: 0;
+      }
+      .receipt dt {
+        color: var(--muted);
+      }
+      .receipt dd {
+        margin: 0;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .receipt hr {
+        border: 0;
+        border-top: 1px dashed var(--line);
+        margin: 1rem 0;
+      }
+      .paid {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--bottle);
+        font-weight: 600;
+      }
+      .paid::before {
+        content: '';
+        width: 0.65rem;
+        height: 0.65rem;
+        border-radius: 50%;
+        background: var(--bottle);
+      }
 
-/* Steps */
-.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; counter-reset: step; }
-.steps li { counter-increment: step; display: grid; gap: 0.5rem; align-content: start; }
-.steps li::before { content: counter(step); font-family: var(--font-display); font-weight: 800; font-size: 2.25rem; color: var(--sika); line-height: 1; }
-.steps p { color: var(--muted); font-size: 0.98rem; }
+      /* Steps */
+      .steps {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        counter-reset: step;
+      }
+      .steps li {
+        counter-increment: step;
+        display: grid;
+        gap: 0.5rem;
+        align-content: start;
+      }
+      .steps li::before {
+        content: counter(step);
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 2.25rem;
+        color: var(--sika);
+        line-height: 1;
+      }
+      .steps p {
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
 
-/* Materials */
-.materials { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
-.material { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; display: grid; gap: 0.5rem; align-content: start; }
-.code { font-family: var(--font-mono); font-size: 0.8rem; color: var(--bottle); font-weight: 600; }
-.material p { color: var(--muted); font-size: 0.98rem; }
+      /* Materials */
+      .materials {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+      }
+      .material {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 1.5rem;
+        display: grid;
+        gap: 0.5rem;
+        align-content: start;
+      }
+      .code {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--bottle);
+        font-weight: 600;
+      }
+      .material p {
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
 
-/* Split band */
-.band { background: var(--band); color: var(--band-ink); border-top: 0 !important; }
-.band .eyebrow { color: var(--sika); }
-.band .lede { color: var(--band-muted); }
-.split { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--sika); }
-.split div { padding: 1.5rem 1.25rem 0 0; display: grid; gap: 0.4rem; align-content: start; }
-.split div + div { padding-left: 1.25rem; border-left: 1px solid rgba(255, 255, 255, 0.12); }
-.split h3 { color: var(--band-ink); }
-.split p { color: var(--band-muted); font-size: 0.98rem; }
+      /* Split band */
+      .band {
+        background: var(--band);
+        color: var(--band-ink);
+        border-top: 0 !important;
+      }
+      .band .eyebrow {
+        color: var(--sika);
+      }
+      .band .lede {
+        color: var(--band-muted);
+      }
+      .split {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 2px solid var(--sika);
+      }
+      .split div {
+        padding: 1.5rem 1.25rem 0 0;
+        display: grid;
+        gap: 0.4rem;
+        align-content: start;
+      }
+      .split div + div {
+        padding-left: 1.25rem;
+        border-left: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .split h3 {
+        color: var(--band-ink);
+      }
+      .split p {
+        color: var(--band-muted);
+        font-size: 0.98rem;
+      }
 
-/* Payments */
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
-.two > * { min-width: 0; }
-.ledger { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 0.9rem; }
-.ledger li { display: grid; grid-template-columns: 1.25rem 1fr; gap: 0.75rem; }
-.ledger li::before { content: "→"; color: var(--bottle); font-weight: 600; }
-.ledger li.in::before { content: "←"; color: var(--sika); }
-.ledger b { display: block; }
-.ledger span { color: var(--muted); font-size: 0.98rem; }
+      /* Payments */
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+      .two > * {
+        min-width: 0;
+      }
+      .ledger {
+        list-style: none;
+        padding: 0;
+        margin: 1.25rem 0 0;
+        display: grid;
+        gap: 0.9rem;
+      }
+      .ledger li {
+        display: grid;
+        grid-template-columns: 1.25rem 1fr;
+        gap: 0.75rem;
+      }
+      .ledger li::before {
+        content: '→';
+        color: var(--bottle);
+        font-weight: 600;
+      }
+      .ledger li.in::before {
+        content: '←';
+        color: var(--sika);
+      }
+      .ledger b {
+        display: block;
+      }
+      .ledger span {
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
 
-/* Contact */
-.contact { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2rem; }
-.contact div { display: grid; gap: 0.25rem; }
-.contact dt { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.contact dd { margin: 0; font-weight: 500; user-select: all; overflow-wrap: anywhere; }
+      /* Contact */
+      .contact {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+        margin-top: 2rem;
+      }
+      .contact div {
+        display: grid;
+        gap: 0.25rem;
+      }
+      .contact dt {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .contact dd {
+        margin: 0;
+        font-weight: 500;
+        user-select: all;
+        overflow-wrap: anywhere;
+      }
 
-footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: 0.9rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+      footer {
+        border-top: 1px solid var(--line);
+        padding-block: 2rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
 
-@media (max-width: 860px) {
-  .hero, .two { grid-template-columns: 1fr; gap: 2.5rem; }
-  .receipt { justify-self: start; }
-  .steps, .split { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
-  .split div:nth-child(3) { padding-left: 0; border-left: 0; }
-  .materials, .contact { grid-template-columns: 1fr; }
-}
-@media (max-width: 480px) {
-  .steps, .split { grid-template-columns: 1fr; }
-  .split div, .split div + div { padding-left: 0; border-left: 0; }
-}
-</style>
-<style>body{margin:0}</style>
-</head>
-<body>
-
-<div class="wrap">
-  <header class="top">
-    <a class="logo" href="#top">Se<span>sa</span></a>
-    <nav aria-label="Sections">
-      <a href="#how">How it works</a>
-      <a href="#collect">What we collect</a>
-      <a href="#payments">Payments</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <div class="hero" id="top">
-    <div>
-      <p class="eyebrow">Plastic recycling · Accra, Ghana</p>
-      <h1>Your empty bottles are <em>worth something.</em></h1>
-      <p class="lede">Sesa pays households to sort their plastics. Local waste pickers collect them at the door, and you're paid straight to mobile money.</p>
-      <p class="twi"><b>Bola yɛ sika.</b> Sort it, bag it, Sesa it.</p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#how">See how it works</a>
-        <a class="btn btn-ghost" href="#contact">Partner with us</a>
-      </div>
-    </div>
-    <aside class="receipt" aria-label="Example pickup receipt">
-      <span class="tag">Example receipt</span>
-      <h3>Sesa · Pickup receipt</h3>
-      <dl>
-        <dt>Area</dt><dd>East Legon</dd>
-        <dt>Collection day</dt><dd>Sat 9 Jan</dd>
-        <dt>Pickup code</dt><dd>4827</dd>
-        <dt>PET bottles</dt><dd>3.2 kg</dd>
-        <dt>HDPE</dt><dd>1.1 kg</dd>
-      </dl>
-      <hr>
-      <dl>
-        <dt>Total weighed</dt><dd>4.3 kg</dd>
-        <dt>Paid to</dt><dd>Mobile money</dd>
-      </dl>
-      <hr>
-      <p class="paid">Paid when the sack was weighed</p>
-    </aside>
-  </div>
-</div>
-
-<main>
-  <section id="how">
+      @media (max-width: 860px) {
+        .hero,
+        .two {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+        .receipt {
+          justify-self: start;
+        }
+        .steps,
+        .split {
+          grid-template-columns: 1fr 1fr;
+          row-gap: 2rem;
+        }
+        .split div:nth-child(3) {
+          padding-left: 0;
+          border-left: 0;
+        }
+        .materials,
+        .contact {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 480px) {
+        .steps,
+        .split {
+          grid-template-columns: 1fr;
+        }
+        .split div,
+        .split div + div {
+          padding-left: 0;
+          border-left: 0;
+        }
+      }
+    </style>
+    <style>
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">How it works</p>
-        <h2>No app to download. Just WhatsApp.</h2>
-        <p class="lede">Households sign up and request pickups on WhatsApp. Any sack or bag will do.</p>
-      </div>
-      <ol class="steps">
-        <li><h3>Sign up on WhatsApp</h3><p>Share your location and the mobile money number you want to be paid on.</p></li>
-        <li><h3>Keep plastics aside</h3><p>Put clean bottles and containers in any sack or bag. When it's full, request a pickup.</p></li>
-        <li><h3>We collect on your area's day</h3><p>We tell you the date. A registered local picker comes to your door, checks your pickup code and weighs the sack.</p></li>
-        <li><h3>Get paid</h3><p>Your mobile money payout is sent as soon as the sack is weighed, with a receipt on WhatsApp.</p></li>
-      </ol>
-    </div>
-  </section>
+      <header class="top">
+        <a class="logo" href="#top">Se<span>sa</span></a>
+        <nav aria-label="Sections">
+          <a href="#how">How it works</a>
+          <a href="#collect">What we collect</a>
+          <a href="#payments">Payments</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
 
-  <section id="collect">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">What we collect</p>
-        <h2>Clean, sorted plastic</h2>
-        <p class="lede">We collect two kinds of plastic that recyclers buy. Rinsed and sorted material earns the full rate.</p>
-      </div>
-      <div class="materials">
-        <div class="material">
-          <span class="code">♳ PET · code 1</span>
-          <h3>Plastic bottles</h3>
-          <p>Water, soft drink and juice bottles. Empty them and leave the caps on.</p>
+      <div class="hero" id="top">
+        <div>
+          <p class="eyebrow">Plastic recycling · Accra, Ghana</p>
+          <h1>Your empty bottles are <em>worth something.</em></h1>
+          <p class="lede">
+            Sesa pays households to sort their plastics. Local waste pickers collect them at the
+            door, and you're paid straight to mobile money.
+          </p>
+          <p class="twi"><b>Bola yɛ sika.</b> Sort it, bag it, Sesa it.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#how">See how it works</a>
+            <a class="btn btn-ghost" href="#contact">Partner with us</a>
+          </div>
         </div>
-        <div class="material">
-          <span class="code">♴ HDPE · code 2</span>
-          <h3>Hard containers</h3>
-          <p>Oil, detergent, shampoo and yoghurt containers. Rinse them out first.</p>
+        <aside class="receipt" aria-label="Example pickup receipt">
+          <span class="tag">Example receipt</span>
+          <h3>Sesa · Pickup receipt</h3>
+          <dl>
+            <dt>Area</dt>
+            <dd>East Legon</dd>
+            <dt>Collection day</dt>
+            <dd>Sat 9 Jan</dd>
+            <dt>Pickup code</dt>
+            <dd>4827</dd>
+            <dt>PET bottles</dt>
+            <dd>3.2 kg</dd>
+            <dt>HDPE</dt>
+            <dd>1.1 kg</dd>
+          </dl>
+          <hr />
+          <dl>
+            <dt>Total weighed</dt>
+            <dd>4.3 kg</dd>
+            <dt>Paid to</dt>
+            <dd>Mobile money</dd>
+          </dl>
+          <hr />
+          <p class="paid">Paid when the sack was weighed</p>
+        </aside>
+      </div>
+    </div>
+
+    <main>
+      <section id="how">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">How it works</p>
+            <h2>No app to download. Just WhatsApp.</h2>
+            <p class="lede">
+              Households sign up and request pickups on WhatsApp. Any sack or bag will do.
+            </p>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3>Sign up on WhatsApp</h3>
+              <p>Share your location and the mobile money number you want to be paid on.</p>
+            </li>
+            <li>
+              <h3>Keep plastics aside</h3>
+              <p>
+                Put clean bottles and containers in any sack or bag. When it's full, request a
+                pickup.
+              </p>
+            </li>
+            <li>
+              <h3>We collect on your area's day</h3>
+              <p>
+                We tell you the date. A registered local picker comes to your door, checks your
+                pickup code and weighs the sack.
+              </p>
+            </li>
+            <li>
+              <h3>Get paid</h3>
+              <p>
+                Your mobile money payout is sent as soon as the sack is weighed, with a receipt on
+                WhatsApp.
+              </p>
+            </li>
+          </ol>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="band">
+      <section id="collect">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">What we collect</p>
+            <h2>Clean, sorted plastic</h2>
+            <p class="lede">
+              We collect two kinds of plastic that recyclers buy. Rinsed and sorted material earns
+              the full rate.
+            </p>
+          </div>
+          <div class="materials">
+            <div class="material">
+              <span class="code">♳ PET · code 1</span>
+              <h3>Plastic bottles</h3>
+              <p>Water, soft drink and juice bottles. Empty them and leave the caps on.</p>
+            </div>
+            <div class="material">
+              <span class="code">♴ HDPE · code 2</span>
+              <h3>Hard containers</h3>
+              <p>Oil, detergent, shampoo and yoghurt containers. Rinse them out first.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Every kilo, shared</p>
+            <h2>Four people earn from each kilo</h2>
+            <p class="lede">
+              Each kilogram of plastic is split between everyone who handled it. We publish the
+              split for each material, so everyone can see what a kilo pays them.
+            </p>
+          </div>
+          <div class="split">
+            <div>
+              <h3>The household</h3>
+              <p>sorted it at home.</p>
+            </div>
+            <div>
+              <h3>The picker</h3>
+              <p>collected it door to door instead of searching bins and landfill.</p>
+            </div>
+            <div>
+              <h3>The hub</h3>
+              <p>a neighbourhood scrap dealer's yard, which weighs it and bales it.</p>
+            </div>
+            <div>
+              <h3>Sesa</h3>
+              <p>sells the baled plastic to recyclers and runs the service.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="payments">
+        <div class="wrap two">
+          <div class="section-head">
+            <p class="eyebrow">Payments</p>
+            <h2>Where the money comes from, and where it goes</h2>
+            <p class="lede">
+              Every payment is tied to a weight recorded in our system. Each pickup and each hub
+              delivery is weighed, logged and receipted.
+            </p>
+          </div>
+          <div>
+            <h3>We receive payments from</h3>
+            <ul class="ledger">
+              <li class="in">
+                <div>
+                  <b>Recyclers and plastic buyers</b
+                  ><span>who buy our clean, sorted, baled PET and HDPE in bulk.</span>
+                </div>
+              </li>
+            </ul>
+            <h3 style="margin-top: 2rem">We pay out to</h3>
+            <ul class="ledger">
+              <li>
+                <div>
+                  <b>Households</b
+                  ><span>for each pickup, by mobile money, when the sack is weighed.</span>
+                </div>
+              </li>
+              <li>
+                <div><b>Pickers</b><span>for every kilo they deliver to a hub.</span></div>
+              </li>
+              <li>
+                <div><b>Hub partners</b><span>a commission for every kilo they take in.</span></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">Contact</p>
+            <h2>Buy our plastic, run a hub, or join the pilot</h2>
+            <p class="lede">
+              We're launching in Accra. If you're a recycler, a scrap dealer, a picker or a
+              household that wants to join, get in touch.
+            </p>
+          </div>
+          <dl class="contact">
+            <div>
+              <dt>Email</dt>
+              <dd>
+                <a href="mailto:sesaservices.recycling@gmail.com"
+                  >sesaservices.recycling@gmail.com</a
+                >
+              </dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>Accra, Greater Accra Region, Ghana</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Every kilo, shared</p>
-        <h2>Four people earn from each kilo</h2>
-        <p class="lede">Each kilogram of plastic is split between everyone who handled it. We publish the split for each material, so everyone can see what a kilo pays them.</p>
-      </div>
-      <div class="split">
-        <div><h3>The household</h3><p>sorted it at home.</p></div>
-        <div><h3>The picker</h3><p>collected it door to door instead of searching bins and landfill.</p></div>
-        <div><h3>The hub</h3><p>a neighbourhood scrap dealer's yard, which weighs it and bales it.</p></div>
-        <div><h3>Sesa</h3><p>sells the baled plastic to recyclers and runs the service.</p></div>
-      </div>
+      <footer>
+        <span>© 2026 Sesa · Accra, Ghana</span>
+      </footer>
     </div>
-  </section>
-
-  <section id="payments">
-    <div class="wrap two">
-      <div class="section-head">
-        <p class="eyebrow">Payments</p>
-        <h2>Where the money comes from, and where it goes</h2>
-        <p class="lede">Every payment is tied to a weight recorded in our system. Each pickup and each hub delivery is weighed, logged and receipted.</p>
-      </div>
-      <div>
-        <h3>We receive payments from</h3>
-        <ul class="ledger">
-          <li class="in"><div><b>Recyclers and plastic buyers</b><span>who buy our clean, sorted, baled PET and HDPE in bulk.</span></div></li>
-        </ul>
-        <h3 style="margin-top:2rem">We pay out to</h3>
-        <ul class="ledger">
-          <li><div><b>Households</b><span>for each pickup, by mobile money, when the sack is weighed.</span></div></li>
-          <li><div><b>Pickers</b><span>for every kilo they deliver to a hub.</span></div></li>
-          <li><div><b>Hub partners</b><span>a commission for every kilo they take in.</span></div></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Contact</p>
-        <h2>Buy our plastic, run a hub, or join the pilot</h2>
-        <p class="lede">We're launching in Accra. If you're a recycler, a scrap dealer, a picker or a household that wants to join, get in touch.</p>
-      </div>
-      <dl class="contact">
-        <div><dt>Email</dt><dd><a href="mailto:sesaservices.recycling@gmail.com">sesaservices.recycling@gmail.com</a></dd></div>
-        <div><dt>Based in</dt><dd>Accra, Greater Accra Region, Ghana</dd></div>
-      </dl>
-    </div>
-  </section>
-</main>
-
-<div class="wrap">
-  <footer>
-    <span>© 2026 Sesa · Accra, Ghana</span>
-  </footer>
-</div>
-</body>
+  </body>
 </html>
